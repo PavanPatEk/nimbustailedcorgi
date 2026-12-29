@@ -94,8 +94,8 @@ clock(); setInterval(clock, 15000); addEventListener('visibilitychange', () => {
 {
   const box = $('tv'), note = document.querySelector('.offline'), net = () => note.hidden = navigator.onLine; addEventListener('online', net); addEventListener('offline', net); net();
   document.querySelectorAll('[data-video]').forEach(b => b.onclick = () => {
-    const id = b.dataset.video; $('tvlink').href = 'https://www.youtube.com/shorts/' + id;
-    if (navigator.onLine) { const f = document.createElement('iframe'); Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, title: b.querySelector('strong').textContent, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' }); $('tvbox').replaceChildren(f); }
+    const id = b.dataset.video, wide = 'wide' in b.dataset, name = (b.querySelector('strong') || b.firstElementChild).textContent || b.firstElementChild.alt; $('tvbox').className = wide ? 'wide' : ''; $('tvlink').href = 'https://www.youtube.com/' + (wide ? 'watch?v=' : 'shorts/') + id;
+    if (navigator.onLine) { const f = document.createElement('iframe'); Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, title: name, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' }); $('tvbox').replaceChildren(f); }
     else $('tvbox').innerHTML = "<p>This video needs the internet. Come back when you're online!</p>";
     box.showModal();
   });

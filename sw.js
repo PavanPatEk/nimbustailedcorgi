@@ -1,13 +1,13 @@
 // Saves Nimbus's whole site on the visitor's device, so it opens with no internet after the first visit.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'nimbus-site-';
-const CACHE = PREFIX + '4f89350d';
+const CACHE = PREFIX + '99c80568';
 const FILES = [
   './',
   'index.html',
-  'style.css?v=3',
+  'style.css?v=4',
   'sky.js?v=3',
-  'script.js?v=3',
+  'script.js?v=4',
   'manifest.webmanifest',
   'fonts/lilita-one.woff2',
   'fonts/nunito.woff2',
@@ -31,14 +31,18 @@ const FILES = [
   'images/nimbus-6.webp',
   'images/nimbus-7-small.webp',
   'images/nimbus-7.webp',
+  'images/pethroom.webp',
+  'images/roots-pet.webp',
   'images/video-9Mcjq9feR-I.webp',
   'images/video-Bfi1in9_gc8.webp',
   'images/video-DVfza7zIIjE.webp',
+  'images/video-Gddy5QYYixU.webp',
   'images/video-IAgixpd7dLQ.webp',
   'images/video-UGh3SpsBUmA.webp',
   'images/video-aF7cpSCubO4.webp',
   'images/video-dQJIvF7fllo.webp',
   'images/video-jKCf96m6FB0.webp',
+  'images/video-oibGxkFTKi0.webp',
   'images/video-qcdSpXsdTyE.webp',
 ];
 self.addEventListener('install', e => e.waitUntil(
