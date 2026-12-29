@@ -16,9 +16,9 @@ function paintSky(t) {
 const INK = '#2b1810', TAN = '#d9853f', DEEP = '#b56a2e', CREAM = '#fff3df', BLUE = '#5fb4e0';
 function ell(g, x, y, a, b, f, r = 0, line = 2.2) { g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); if (line) { g.strokeStyle = INK; g.lineWidth = line * 2; g.stroke(); } g.fillStyle = f; g.fill(); }
 function limb(g, x, y, x2, y2, w, f, sock) { g.lineCap = 'round'; for (const [c, k] of [[INK, w + 4], [f, w]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.strokeStyle = c; g.lineWidth = k; g.stroke(); } if (sock) { g.beginPath(); g.moveTo(x + (x2 - x) * .55, y + (y2 - y) * .55); g.lineTo(x2, y2); g.strokeStyle = CREAM; g.lineWidth = w; g.stroke(); } }
-function tail(g, t, still) { // the famous one
-  const wag = still ? 0 : Math.sin(t * 13) * .13, pts = []; for (let i = 0; i < 15; i++) { const q = i / 14, a = -1.2 - q * 3.5 + wag * q * 2, r = 15 - q * 2; pts.push([-39 + 3 + Math.cos(a) * r - q * 2, -48 + Math.sin(a) * r + (1 - q) * 5, 8 + Math.sin(Math.min(1, q * 1.5) * Math.PI * .8) * 5.5 - q * 1.6]); }
-  limb(g, -27, -30, -32, -43, 11, TAN); for (const p of pts) ell(g, p[0], p[1], p[2], p[2], TAN); pts.forEach((p, i) => { g.beginPath(); g.arc(p[0], p[1], p[2], 0, 7); g.fillStyle = i > 10 ? CREAM : TAN; g.fill(); });
+function tail(g, t, still) { // the famous one: grows out of his back, curls over, white at the tip
+  const wag = still ? 0 : Math.sin(t * 13) * .09, pts = []; for (let i = 0; i < 19; i++) { const q = i / 18, a = 1.15 + q * 4.9 + wag * q * 2, r = 12 - q * 1.2; pts.push([-34.5 + Math.cos(a) * r + q * 1.5, -43.5 + Math.sin(a) * r, (6.5 + Math.sin(Math.min(1, q * 1.35 + .12) * Math.PI * .86) * 7 - q * .8) * .9]); }
+  for (const p of pts) ell(g, p[0], p[1], p[2], p[2], TAN); pts.forEach((p, i) => { g.beginPath(); g.arc(p[0], p[1], p[2], 0, 7); g.fillStyle = i > 13 ? CREAM : TAN; g.fill(); });
 }
 function ear(g, x, y, r) { g.save(); g.translate(x, y); g.rotate(r); g.lineJoin = 'round'; for (const [k, f] of [[1, TAN], [.55, '#f2a9a0']]) { g.beginPath(); g.moveTo(-8 * k, 3); g.quadraticCurveTo(-9 * k, -15 * k, -1, -25 * k); g.quadraticCurveTo(9 * k, -14 * k, 8 * k, 3); g.closePath(); if (k === 1) { g.strokeStyle = INK; g.lineWidth = 4.4; g.stroke(); } g.fillStyle = f; g.fill(); } g.restore(); }
 function face(g, t, asleep, bark) {
@@ -37,7 +37,7 @@ function running(g, t, run, air) {
   leg(-15, 0, TAN); leg(21, 3.4, TAN); g.translate(30, -46 + (air ? -2 : s(run * 2) * .8)); face(g, t, false, air); g.restore();
 }
 function sleeping(g, t) {
-  const b = calm ? 0 : Math.sin(t * 1.5) * 1.2; g.save(); g.translate(0, 8); tail(g, 0, true); g.restore();
+  const b = calm ? 0 : Math.sin(t * 1.5) * 1.2; g.save(); g.translate(2, 13); tail(g, 0, true); g.restore();
   ell(g, 0, -14 - b * .4, 36, 15 + b * .7, TAN); g.save(); g.beginPath(); g.ellipse(0, -14 - b * .4, 36, 15 + b * .7, 0, 0, 7); g.clip(); ell(g, 6, 2, 34, 8, CREAM, 0, 0); g.restore();
   limb(g, 26, -4, 52, -4, 8.5, TAN, true); g.save(); g.translate(35, -17 + b * .3); g.rotate(.12); face(g, t, true); g.restore();
   g.fillStyle = '#fff1d6'; for (let i = 0; i < 3; i++) { const q = calm ? i / 3 + .15 : (t * .28 + i / 3) % 1; g.globalAlpha = Math.sin(q * Math.PI); g.font = `${11 + q * 12}px Lilita, sans-serif`; g.fillText('z', 56 + q * 24 + Math.sin(q * 6) * 4, -36 - q * 42); } g.globalAlpha = 1;
