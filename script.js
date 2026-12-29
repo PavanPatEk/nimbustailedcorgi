@@ -79,7 +79,7 @@ clock(); setInterval(clock, 15000); addEventListener('visibilitychange', () => {
 { const b = new Date(2025, 6, 26), n = new Date(); let m = (n.getFullYear() - b.getFullYear()) * 12 + n.getMonth() - b.getMonth() - (n.getDate() < b.getDate() ? 1 : 0); const y = Math.floor(m / 12); m %= 12; $('age').textContent = n.getMonth() === 6 && n.getDate() === 26 ? "(it's today!)" : `(I'm ${y} year${y > 1 ? 's' : ''}${m ? ` and ${m} month${m > 1 ? 's' : ''}` : ''} old)`; }
 
 // ---------- Menu ----------
-{ const links = [...document.querySelectorAll('nav a')], mark = () => { let at = -1; links.forEach((a, i) => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) at = i; }); links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }; addEventListener('scroll', mark, { passive: true }); mark(); }
+{ const links = [...document.querySelectorAll('nav a:not(.corner)')], mark = () => { let at = -1; links.forEach((a, i) => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) at = i; }); links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }; addEventListener('scroll', mark, { passive: true }); mark(); }
 
 // ---------- Photos ----------
 {

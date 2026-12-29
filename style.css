@@ -57,3 +57,7 @@ dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 #tvbox.wide { width: min(92vw, 80dvh * 16 / 9); aspect-ratio: 16 / 9; }
 @media (max-width: 600px) { .brand { grid-template-columns: 2fr 3fr; column-gap: 1rem; padding: 1rem; } .brand .vid img { aspect-ratio: 3 / 4; } .logo { width: 4.8rem; height: 4.8rem; } .logo.flat { height: 3.4rem; max-width: 10rem; } .brand h3 { font-size: 1.4rem; } .work .stats li:last-child { grid-column: 1 / -1; } }
+/* The site's icon in the top left corner */
+nav .corner { padding: 0; background: none; } nav .corner img { width: 2.6rem; height: 2.6rem; border-radius: 24%; }
+@media (min-width: 901px) { nav .corner { position: absolute; left: clamp(14px, 2vw, 40px); top: 50%; transform: translateY(-50%); } }
+@media (max-width: 900px) { nav .corner img { width: 2.1rem; height: 2.1rem; } nav { font-size: clamp(.74rem, 3.5vw, 1.05rem); } nav a:not(.corner) { padding: 6px clamp(3px, 1.3vw, 10px); } }
