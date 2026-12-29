@@ -11,10 +11,10 @@ window.Sky = (() => {
   function read() {
     const d = new Date(), hour = asked >= 0 && asked < 24 ? asked : d.getHours() + d.getMinutes() / 60, y = d.getFullYear();
     const jan = -new Date(y, 0, 1).getTimezoneOffset() / 60, jul = -new Date(y, 6, 1).getTimezoneOffset() / 60, now = -d.getTimezoneOffset() / 60;
-    const lat = jul > jan ? 35 : jan > jul ? -34 : 12, day = (d - new Date(y, 0, 0)) / 864e5; // clocks that change in summer tell us which half of the world this is
+    const lat = jul > jan ? 32 : jan > jul ? -33 : 12, day = (d - new Date(y, 0, 0)) / 864e5; // clocks that change in summer tell us which half of the world this is
     const tilt = .4093 * Math.sin(2 * Math.PI * (day - 81) / 365), half = 12 / Math.PI * Math.acos(Math.max(-1, Math.min(1, -Math.tan(lat * Math.PI / 180) * Math.tan(tilt))));
-    const noon = 12.3 + now - Math.min(jan, jul), rise = noon - half, set = noon + half;
-    const phase = hour < rise - .8 || hour >= set + .9 ? 'night' : hour < rise + 1 ? 'dawn' : hour < set - .9 ? 'day' : 'dusk';
+    const noon = 12.55 + now - Math.min(jan, jul), rise = noon - half - .07, set = noon + half + .07;
+    const phase = hour < rise - .7 || hour >= set + .7 ? 'night' : hour < rise + 1 ? 'dawn' : hour < set - .6 ? 'day' : 'dusk';
     const sun = hour > rise - .8 && hour < set + .9, long = 24 - (set - rise);
     const along = sun ? (hour - rise + .8) / (set - rise + 1.7) : ((hour - set + 24) % 24) / long; // how far the sun or moon has travelled
     return { phase, sun, along: Math.max(0, Math.min(1, along)), hour, preview: asked >= 0 && asked < 24, ...PHASES[phase] };
