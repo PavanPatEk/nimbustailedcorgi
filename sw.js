@@ -1,7 +1,7 @@
 // Saves Nimbus's whole site on the visitor's device, so it opens with no internet after the first visit.
 // Uses the newest version when online, and the saved copy when offline or when the connection is very slow.
 const PREFIX = 'nimbus-site-';
-const CACHE = PREFIX + 'a28460eb';
+const CACHE = PREFIX + '146749f2';
 const FILES = [
   './',
   'index.html',
